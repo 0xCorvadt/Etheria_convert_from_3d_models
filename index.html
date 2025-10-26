@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>STL/PLY → Etheria Builder</title>
+<link rel="stylesheet" href="style.css" />
+
+  <!-- Primary Meta -->
+  <meta name="application-name" content="Etheria Builder Converter" />
+  <meta name="description" content="Convert STL (ASCII or binary) and ASCII PLY files into paste-ready Etheria Builder code. Configure height, radius, rotation, surface-only, colors, and more—then copy or download the generated output." />
+  <meta name="keywords" content="Etheria, Etheria Builder, STL, PLY, mesh converter, voxel, 3D, ASCII PLY, binary STL, web tool" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="robots" content="index,follow" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="STL/PLY → Etheria Builder" />
+  <meta property="og:description" content="Upload an STL or ASCII PLY, tweak parameters, and get paste‑ready Etheria Builder code instantly." />
+  <meta property="og:image" content="logo.png" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="STL/PLY → Etheria Builder" />
+  <meta name="twitter:description" content="Convert STL/PLY to Etheria Builder code with configurable parameters and per‑column colors." />
+  <meta name="twitter:image" content="logo.png" />
+
+  <!-- Icons -->
+  <link rel="icon" href="logo.png" type="image/png" />
+
+  <!-- Referrer policy (page-wide) -->
+  <meta name="referrer" content="no-referrer">
+
+  <!-- Basic CSP (defensive defaults) -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests">
+  
+  <!-- Updated Meta Overrides -->
+  <meta name="description" content="Convert STL (ASCII or binary), ASCII PLY, or GLB (glTF 2.0) files into paste-ready Etheria Builder code. Configure height, rotation, surface-only, colors, and more then copy or download the output" />
+  <meta name="keywords" content="Etheria, Etheria Builder, STL, PLY, GLB, glTF, mesh converter, voxel, 3D, ASCII PLY, binary STL, web tool" />
+  <meta property="og:title" content="STL/PLY/GLB -> Etheria Builder" />
+  <meta property="og:description" content="Convert STL (ASCII or binary), ASCII PLY, or GLB (glTF 2.0) files into paste-ready Etheria Builder code. Configure height, rotation, surface-only, colors, and more then copy or download the output" />
+  <meta name="twitter:title" content="STL/PLY/GLB -> Etheria Builder" />
+  <meta name="twitter:description" content="Convert STL (ASCII or binary), ASCII PLY, or GLB (glTF 2.0) files into paste-ready Etheria Builder code. Configure height, rotation, surface-only, colors, and more then copy or download the output" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-header">
+      <a href="https://etheria.world/explore.html?tile=694&version=0.9" target="_blank" rel="noopener noreferrer" title="Open Etheria tile 694 (v0.9)">
+        <img src="logo.png" alt="Etheria logo" class="header-logo" />
+      </a>
+      <div class="title">
+        <h1>STL / PLY / GLB -> Etheria Builder</h1>
+        <p class="lead">Upload an <strong>STL</strong> (ASCII or binary), an <strong>ASCII PLY</strong>, or a <strong>GLB (glTF 2.0)</strong>. Set your parameters, then click <em>Convert</em> to get paste-ready code for Etheria Builder (uses <code>buildArray[i]</code>).</p>
+      </div>
+    </div>
+    <h1>STL / PLY → Etheria Builder</h1>
+    <p class="lead">Upload an <strong>STL</strong> (ASCII or binary) or an <strong>ASCII PLY</strong> with vertex colors. Set your parameters, then click <em>Convert</em> to get paste-ready code for Etheria Builder (uses <code>buildArray[i]</code>).</p>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Upload</h2>
+        <label>Mesh file (<span class="muted">.stl, .ply, .glb</span>)</label>
+        <input id="file" type="file" accept=".stl,.ply,.glb,.STL,.PLY,.GLB" />
+        <div class="footer"><span class="warn">.blend</span> files aren’t parsed in-browser. In Blender: <em>File → Export → PLY (ASCII, Include Color)</em> or STL.</div>
+
+        <h2 style="margin-top:18px">Parameters</h2>
+        <div class="row2">
+          <div><label>Height</label><input type="number" id="height" value="24" min="8" max="256" step="1" /></div>
+          <div><label>Squash Z</label><input type="number" id="squashZ" value="1" min="0.01" max="10" step="0.05" /></div>
+        </div>
+        <div class="row">
+          <div><label>rotX (deg)</label><input type="number" id="rx" value="0" step="1" /></div>
+          <div><label>rotY (deg)</label><input type="number" id="ry" value="0" step="1" /></div>
+          <div><label>rotZ (deg)</label><input type="number" id="rz" value="0" step="1" /></div>
+        </div>
+        <div class="row2">
+          <div><label>z-margin bottom</label><input type="number" id="zmb" value="0" step="0.5" /></div>
+          <div><label>z-margin top</label><input type="number" id="zmt" value="0" step="0.5" /></div>
+        </div>
+        <div class="row2">
+          <div><label>Squash X</label><input type="number" id="squashX" value="0.603" min="0.01" max="10" step="0.001" /></div>
+          <div><label>Squash Y</label><input type="number" id="squashY" value="0.674" min="0.01" max="10" step="0.001" /></div>
+        </div>
+        <div class="row4">
+          <label style="display:flex;align-items:center;gap:8px"><input id="gapClose" type="number" value="0" step="1" min="0" /><span>gap-close (vox)</span></label>
+          <label style="display:flex;align-items:center;gap:8px"><input id="dilateZ" type="number" value="0" step="1" min="0" /><span>dilate-z (vox)</span></label>
+          <label style="display:flex;align-items:center;gap:8px"><input id="coloredMode" type="checkbox" checked /> <span>Use per-column colors if PLY/GLB</span></label>
+        </div>
+        <div class="row4" style="margin-top:6px">
+          <label style="display:flex;align-items:center;gap:8px"><input id="surfaceOnly" type="checkbox" /> <span>Surface-only (hollow)</span></label>
+          <label style="display:flex;align-items:center;gap:8px"><input id="skin" type="number" value="1" step="1" min="1" /><span>skin (vox)</span></label>
+        </div>
+
+        <details class="help">
+          <summary>What do these inputs do?</summary>
+          <ul>
+            <li>Height: target model height in voxels.</li>
+            <li>Squash Z: scale along Z (vertical).</li>
+            <li>rotX/Y/Z: rotate model in degrees.</li>
+            <li>z-margin bottom/top: shift model up/down.</li>
+            <li>Squash X/Y: scale along X/Y (footprint).</li>
+            <li>gap-close: fill small gaps between segments.</li>
+            <li>dilate-z: thicken along Z by N voxels.</li>
+            <li>Per-column colors: use colors from PLY/GLB.</li>
+            <li>Surface-only + skin: hollow with shell thickness.</li>
+          </ul>
+        </details>
+
+        <div class="flex" style="margin-top:10px">
+          <button id="convert" class="btn">Convert to Etheria code</button>
+          <span class="pill" id="status">No file</span>
+        </div>
+        <div class="footer">Large meshes can be heavy; try a smaller height first.</div>
+      </div>
+
+      <div class="card card-output">
+        <h2>Output — paste into Etheria Builder (set Height to match)</h2>
+        <textarea id="out" placeholder="// Your Etheria Builder code will appear here…"></textarea>
+        <div class="flex" style="margin-top:8px">
+          <button id="copy" class="btn">Copy</button>
+          <button id="download" class="btn">Download JSON</button>
+          <span class="pill"><span id="summary" class="muted">Ready</span></span>
+        </div>
+        <div style="margin-top:8px"><code class="small" id="meta"></code></div>
+      </div>
+    </div>
+
+    <details class="summary_box" aria-labelledby="summary_title">
+      <summary id="summary_title">Quick start</summary>
+
+      <div class="summary_group">
+        <h3>Key links</h3>
+        <ol class="tight">
+          <li>Painting / editing: <a href="https://eirikulversoy.github.io/Etheria-3D-Voxelizer/" target="_blank" rel="noopener noreferrer">Etheria 3D Voxelizer</a></li>
+          <li>Add text or images: <a href="https://etheriavoxelizer.com/" target="_blank" rel="noopener noreferrer">Etheria Voxelizer</a></li>
+          <li>View your build: <a href="https://etheriabuilder.com/" target="_blank" rel="noopener noreferrer">Etheria Builder</a></li>
+        </ol>
+        <p style="margin:6px 0 0 0"><span class="warn">Note: These linked websites are third‑party and unaffiliated with the author.</span></p>
+      </div>
+
+      <div class="summary_group">
+        <h3>How to use</h3>
+        <ol class="tight">
+          <li>Upload an STL, GLB, or PLY.</li>
+          <li>Choose the height. The model scales to fit.</li>
+          <li>Rotate on X, Y, Z as needed.</li>
+          <li>Press “Convert to Etheria code”.</li>
+          <li>Copy the code.</li>
+          <li>Open <a href="https://etheriabuilder.com/" target="_blank" rel="noopener noreferrer">Etheria Builder</a>, set the same height, paste the code.</li>
+          <li>Check the result. For touch-ups, open the Voxelizer link above.</li>
+        </ol>
+
+        <div class="screens_row">
+          <figure>
+            <img src="convert-panel.PNG" alt="Converter panel screenshot" loading="lazy">
+            <figcaption>Convert panel</figcaption>
+          </figure>
+          <figure>
+            <img src="builder-paste.PNG" alt="Etheria Builder paste area" loading="lazy">
+            <figcaption>Paste into Builder</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="summary_group">
+        <h3>Options that matter</h3>
+        <ul class="tight">
+          <li><strong>Surface only</strong>: makes a shell so the inside is empty.</li>
+          <li><strong>Shell thickness</strong>: larger value gives thicker walls.</li>
+          <li><strong>Rotation</strong>: set degrees for X, Y, Z to get the right stance.</li>
+          <li><strong>Scale by height</strong>: already handled. Height is the limiter.</li>
+          <li><strong>Merge close voxels</strong>: trims stray singles and tiny gaps.</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+  <script defer src="app.js"></script>
+</body>
+</html>
